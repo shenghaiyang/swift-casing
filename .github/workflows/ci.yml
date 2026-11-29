@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [trunk]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests
+    uses: swiftlang/github-workflows/.github/workflows/package_test.yml@0.0.19
+    with:
+      enable_macos_swiftly: false
+      enable_linux_static_sdk_build: false
+      enable_freebsd: false
+      enable_wasm_sdk_build: false
+      enable_embedded_wasm_sdk_build: false
+      enable_cxx_interop: false
+      linux_swift_versions: '["6.0", "current"]'
+      macos_swift_versions: '["6.0", "current"]'
+      windows_swift_versions: '["current"]'
+      android_sdk_versions: '["current"]'
+      android_emulator_test_triples: '[]'

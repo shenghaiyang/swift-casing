@@ -1,0 +1,54 @@
+# Casing
+
+[![CI](https://github.com/shenghaiyang/swift-casing/actions/workflows/ci.yml/badge.svg)](https://github.com/shenghaiyang/swift-casing/actions/workflows/ci.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
+A Swift library for converting strings between naming conventions.
+
+## Cases
+
+| Method | Result |
+| --- | --- |
+| `snakeCase()` | `snake_case` |
+| `kebabCase()` | `kebab-case` |
+| `lowerCamelCase()` | `lowerCamelCase` |
+| `upperCamelCase()` | `UpperCamelCase` |
+| `titleCase()` | `Title Case` |
+| `trainCase()` | `Train-Case` |
+| `shoutySnakeCase()` | `SHOUTY_SNAKE_CASE` |
+| `shoutyKebabCase()` | `SHOUTY-KEBAB-CASE` |
+
+## Usage
+
+Add the package to your `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/shenghaiyang/swift-casing.git", from: "0.1.0"),
+]
+```
+
+Then `import Casing` and call the methods:
+
+```swift
+import Casing
+
+"XMLHttpRequest".snakeCase()          // "xml_http_request"
+"This is Human case.".kebabCase()     // "this-is-human-case"
+"MixedUP CamelCase".lowerCamelCase()  // "mixedUpCamelCase"
+"XMLHttpRequest".upperCamelCase()     // "XmlHttpRequest"
+"XMLHttpRequest".titleCase()          // "Xml Http Request"
+"XMLHttpRequest".trainCase()          // "Xml-Http-Request"
+"XMLHttpRequest".shoutySnakeCase()    // "XML_HTTP_REQUEST"
+"XMLHttpRequest".shoutyKebabCase()    // "XML-HTTP-REQUEST"
+```
+
+## Requirements
+
+Swift 6.0+ on any platform Swift supports, including Linux and Windows.
+
+## License
+
+This project is licensed under the [Apache License, Version 2.0](LICENSE).
+
+Copyright (c) 2026 shenghaiyang.
