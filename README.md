@@ -45,7 +45,7 @@ import Casing
 
 ## Requirements
 
-Swift 6.0+ on any platform Swift supports, including Linux and Windows.
+Swift 6.0+ on macOS 11+, iOS 14+, tvOS 14+, watchOS 7+, Linux, and Windows.
 
 ## License
 
